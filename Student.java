@@ -18,17 +18,6 @@ public class Student implements Comparable<Student> {
         this.id = id;
     }
 
-    //setters
-    public void setFirstName(String name){
-        this.fName = name;
-    }
-    public void setLastName(String name){
-        this.lName = name;
-    }
-    public void setID(String id){
-        this.id = id;
-    }
-
     //getters
     public String getFirstName(){
         return this.fName;
@@ -38,6 +27,17 @@ public class Student implements Comparable<Student> {
     }
     public String getID(){
         return this.id;
+    }
+
+    //setters
+    public void setFirstName(String name){
+        this.fName = name;
+    }
+    public void setLastName(String name){
+        this.lName = name;
+    }
+    public void setID(String id){
+        this.id = id;
     }
 
     //overRIDE equals(Object) so unexpected behavior does not occur

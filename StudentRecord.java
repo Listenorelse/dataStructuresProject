@@ -8,13 +8,13 @@ public class StudentRecord extends Student{
         super(fName, lName, id);
         this.courses = courses;
     }
-
-    public void setCourses(String[] courses){
-        this.courses = courses;
-    }
     
     public String[] getCourses() {
         return courses;
+    }
+
+    public void setCourses(String[] courses){
+        this.courses = courses;
     }
 
     public String toString(){
