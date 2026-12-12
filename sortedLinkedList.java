@@ -45,7 +45,6 @@ public class sortedLinkedList<T extends Comparable<? super T>>{
     }
 
     public void delete(T data){
-
         node current = this.head;
 
         while(current.next != null && !current.next.data.equals(data)){
@@ -56,7 +55,6 @@ public class sortedLinkedList<T extends Comparable<? super T>>{
     }
     
     public boolean search(T data){
-
         if(data == null) return false;
 
         //skip head node as it is guaranteed to be empty
@@ -75,9 +73,8 @@ public class sortedLinkedList<T extends Comparable<? super T>>{
 
     @Override
     public String toString(){
-
         if(this.isEmpty()) return "";
-        
+
         String returnString = "";
 
         //head is always empty
