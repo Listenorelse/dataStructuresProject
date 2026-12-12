@@ -39,15 +39,15 @@ public class sortedLinkedList<T extends Comparable<? super T>>{
         while(current.next != null && current.next.data.compareTo(data)< 1){
             current = current.next;
         }
-
         //reconnecting nodes
         newNode.next = current.next;
         current.next = newNode;
-
     }
 
     public void delete(T data){
+
         node current = this.head;
+
         while(current.next != null && !current.next.data.equals(data)){
             current = current.next;
         }
@@ -56,12 +56,16 @@ public class sortedLinkedList<T extends Comparable<? super T>>{
     }
     
     public boolean search(T data){
+
         if(data == null) return false;
+
         //skip head node as it is guaranteed to be empty
         node current = this.head.next;
+
         while(current.next != null){
             //if data at current is same as searched data return true
             if(data.equals(current.data)) return true;
+
             //go next
             current = current.next;
         }
@@ -71,10 +75,14 @@ public class sortedLinkedList<T extends Comparable<? super T>>{
 
     @Override
     public String toString(){
+
         if(this.isEmpty()) return "";
+        
         String returnString = "";
+
         //head is always empty
         node current = this.head.next;
+
         while(current.next != null){
             returnString = returnString + current.data.toString() + "\n";
             current = current.next;
