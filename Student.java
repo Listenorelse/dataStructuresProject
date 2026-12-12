@@ -1,3 +1,4 @@
+package Projects.dataStructuresProject;
 /*
 Design a class Student implements Comparable
 The data will consist of the student’s first name, last name and ID number (as a String).
