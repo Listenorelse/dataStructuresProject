@@ -1,12 +1,5 @@
 package Projects.dataStructuresProject;
 
-/*
-Write a program that will prompt the user to enter names and IDs of students
-and store the information in a sorted linked list (CollegeRoster). 
-Your program should give the user the option to continue adding names, insert each name into the list in sorted order,
-search for an employee, and display the current list. The user should also have an option to “quit”. 
-*/
-
 public class Course implements Comparable<Course>{
     private String courseName;
     private String courseID;

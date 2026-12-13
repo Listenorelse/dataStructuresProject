@@ -1,11 +1,5 @@
 package Projects.dataStructuresProject;
-/*
-Design a class Student implements Comparable
-The data will consist of the student’s first name, last name and ID number (as a String).
-Methods will include constructors, sets and gets, equals, compareTo, and toString. 
-equals will test by ID number
-compareTo will test by last name, then first name (only if last names are equal)
-*/
+
 public class Student implements Comparable<Student> {
 
     private String fName;
