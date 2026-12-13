@@ -13,8 +13,8 @@ search for an employee, and display the current list. The user should also have 
 
 public class CollegeRoster {
         
-    static sortedLinkedList<Student> collegeRoster = new sortedLinkedList<Student>();
-    static sortedLinkedList<Student> roster = collegeRoster;
+    static SortedLinkedList<Student> collegeRoster = new SortedLinkedList<Student>();
+    static SortedLinkedList<Student> roster = collegeRoster;
 
     public static void main(String[] args){
         //use scanner to take user input

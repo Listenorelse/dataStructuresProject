@@ -3,15 +3,24 @@ package Projects.dataStructuresProject;
 public class Course implements Comparable<Course>{
     private String courseName;
     private String courseID;
-    private sortedLinkedList<Student> courseRoster;
+    private SortedLinkedList<Student> courseRoster;
+    private Queue<Student> waitlist;
 
     public Course(String name, String id){
-        this(name, id, new sortedLinkedList<Student>());
+        this(name, id, new SortedLinkedList<Student>(), new Queue<Student>());
     }
-    public Course(String name, String id, sortedLinkedList<Student> roster){
+    public Course(String name, String id, SortedLinkedList<Student> roster, Queue<Student> wl){
         this.courseName = name;
         this.courseID = id;
         this.courseRoster = roster;
+        this.waitlist = wl;
+    }
+
+    //functional
+    public void addStudent(Student s) throws IllegalArgumentException{
+        if(this.courseRoster.getLength() < 10) this.courseRoster.insert(s);
+        else if(!this.waitlist.isFull()) this.waitlist.enqueue(s);
+        else System.out.println("Failed to add Student to course " + this.courseName + ", roster and WL full!");
     }
 
     //getters
@@ -23,7 +32,7 @@ public class Course implements Comparable<Course>{
         return this.courseID;
     }
 
-    public sortedLinkedList<Student> getCourseRoster(){
+    public SortedLinkedList<Student> getCourseRoster(){
         return this.courseRoster;
     }
 
@@ -36,7 +45,7 @@ public class Course implements Comparable<Course>{
         this.courseID = id;
     }
 
-    public void setCourseRoster(sortedLinkedList<Student> roster){
+    public void setCourseRoster(SortedLinkedList<Student> roster){
         this.courseRoster = roster;
     }
 

@@ -28,7 +28,7 @@ public class SortedLinkedList<T extends Comparable<? super T>>{
 
     public void insert(T data) throws IllegalArgumentException{
         //account for null value insert
-        if(data == null) throw new IllegalArgumentException("Tried to insert Null value into a sortedLinkedList!");
+        if(data == null) throw new IllegalArgumentException("Tried to insert Null value into a SortedLinkedList!");
 
         node newNode = new node(data);
         node current = this.head;
