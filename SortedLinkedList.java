@@ -1,6 +1,6 @@
 package Projects.dataStructuresProject;
 
-public class sortedLinkedList<T extends Comparable<? super T>>{
+public class SortedLinkedList<T extends Comparable<? super T>>{
     class node{
         node next;
         T data;
@@ -11,10 +11,15 @@ public class sortedLinkedList<T extends Comparable<? super T>>{
     }
     
     private node head;
-    public sortedLinkedList(){
+    private int length;
+    public SortedLinkedList(){
         this.head = new node(null);
+        this.length = 0;
     }
 
+    public int getLength(){
+        return this.length;
+    }
     public boolean isEmpty(){
         //design: every piece of data entered into a dummy head LL must be intentional, thus
         //returning the boolean eval of this.head.next == null will do the trick
@@ -35,6 +40,7 @@ public class sortedLinkedList<T extends Comparable<? super T>>{
         //reconnecting nodes
         newNode.next = current.next;
         current.next = newNode;
+        this.length++;
     }
 
     public void delete(T data){
@@ -44,7 +50,11 @@ public class sortedLinkedList<T extends Comparable<? super T>>{
             current = current.next;
         }
         //current.next has a possibility of being null
-        if(current.next != null) current.next = current.next.next;
+        if(current.next != null){
+            current.next = current.next.next;
+            this.length--;
+        }
+        
     }
     
     public boolean search(T data){
