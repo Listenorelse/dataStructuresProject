@@ -1,12 +1,5 @@
 package Projects.dataStructuresProject;
 
-/*
-Design a sortedLinkedList class using a “dummy node” for the head and a Comparable data type. DO NOT USE THE JAVA LINKED LIST ADT!
-Your sortedLinkedList will include methods:
-isEmpty, insert (in order), delete(Comparable x), search(Comparable x), toString
-Design a class Course that will include: courseName, courseID, courseRoster (linked list of students)
-*/
-
 public class sortedLinkedList<T extends Comparable<? super T>>{
     class node{
         node next;
@@ -60,7 +53,7 @@ public class sortedLinkedList<T extends Comparable<? super T>>{
         //skip head node as it is guaranteed to be empty
         node current = this.head.next;
 
-        while(current.next != null){
+        while(current != null){
             //if data at current is same as searched data return true
             if(data.equals(current.data)) return true;
 
