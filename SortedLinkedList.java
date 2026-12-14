@@ -46,7 +46,7 @@ public class SortedLinkedList<T extends Comparable<? super T>>{
         this.length++;
     }
 
-    public void delete(T data){
+    public boolean delete(T data){
         node current = this.head;
 
         while(current.next != null && !current.next.data.equals(data)){
@@ -56,8 +56,9 @@ public class SortedLinkedList<T extends Comparable<? super T>>{
         if(current.next != null){
             current.next = current.next.next;
             this.length--;
+            return true;
         }
-        
+        return false;
     }
     
     public boolean search(T data){
