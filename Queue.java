@@ -42,6 +42,21 @@ public class Queue<T> {
         return returnValue;
     }
 
+    public boolean remove(T data){
+        if(data == null) return false;
+        boolean removed = false;
+        int countBackup = this.count;
+        for(int i = 0; i < countBackup; i++){
+            T dequeued = this.dequeue();
+            if(!removed && data.equals(dequeued)){
+                removed = true;
+            }else{
+                this.enqueue(dequeued);
+            }
+        }
+        return removed;
+    }
+
     public T peek(){
         return data[front];
     }
