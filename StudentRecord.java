@@ -14,13 +14,19 @@ public class StudentRecord extends Student{
     }
     
     public void addCourse(Course c)throws IllegalArgumentException{
-        if(!this.courses.search(c)){
-        this.courses.insert(c);
-        }else throw new IllegalArgumentException("Student is already enrolled in this course!");
+        if(this.courses.search(c))throw new IllegalArgumentException("Student is already enrolled in this course!");
+
+        EnrollmentStatus status = c.addStudent(this);
+        if(status != EnrollmentStatus.REJECTED) this.courses.insert(c);
     }
 
-    public void removeCourse(Course c){
-        this.courses.delete(c);
+    public boolean removeCourse(Course c){
+        if(c == null || !this.courses.search(c))return false;
+        if(c.removeStudent(this)){
+            this.courses.delete(c);
+            return true;
+        }
+        return false;
     }
 
     public int countCourses(){
@@ -37,7 +43,7 @@ public class StudentRecord extends Student{
 
     @Override
     public String toString(){
-        //use stringbuilder as String cannot be used in lambda unless final
+        //use stringbuilder instead of String
         //original toString design causes StackOverflowErrors (just like the websiiiiite~)
         StringBuilder result = new StringBuilder(super.toString());
         courses.forEach(c -> result.append(" ").append(c.getCourseID()));

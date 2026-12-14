@@ -17,10 +17,30 @@ public class Course implements Comparable<Course>{
     }
 
     //functional
-    public void addStudent(Student s) throws IllegalArgumentException{
-        if(this.courseRoster.getLength() < 10) this.courseRoster.insert(s);
-        else if(!this.waitlist.isFull()) this.waitlist.enqueue(s);
-        else System.out.println("Failed to add Student to course " + this.courseName + ", roster and WL full!");
+    public EnrollmentStatus addStudent(Student s) throws IllegalArgumentException{
+        if(this.courseRoster.getLength() < 10){
+            this.courseRoster.insert(s);
+            return EnrollmentStatus.ENROLLED;
+        }
+        else if(!this.waitlist.isFull()){
+            this.waitlist.enqueue(s);
+            return EnrollmentStatus.WAITLISTED;
+        }
+        else{
+            System.out.println("Failed to add Student to course " + this.courseName + ", roster and WL full!");
+            return EnrollmentStatus.REJECTED;
+        }
+    }
+
+    public boolean removeStudent(Student s){
+        if(courseRoster.delete(s)){
+            if(!this.waitlist.isEmpty()){
+                //if the waitlist isnt empty, add the first student from wl to the course's main roster
+                this.addStudent(this.waitlist.dequeue());
+            }
+            return true;
+        }
+        return this.waitlist.remove(s);
     }
 
     //getters
