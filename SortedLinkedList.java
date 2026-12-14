@@ -1,6 +1,9 @@
 package Projects.dataStructuresProject;
 
+import java.util.function.Consumer;
+
 public class SortedLinkedList<T extends Comparable<? super T>>{
+    //PECS: producer extends, consumer super
     class node{
         node next;
         T data;
@@ -72,6 +75,16 @@ public class SortedLinkedList<T extends Comparable<? super T>>{
         }
         //default
         return false;
+    }
+    
+    public void forEach(Consumer<? super T> action){
+        //intended to accept a Lambda and to operate on T's basis
+        //PECS: producer extends, consumer super (again)
+        node current = this.head.next;
+        while(current != null){
+            action.accept(current.data);
+            current = current.next;
+        }
     }
 
     @Override
