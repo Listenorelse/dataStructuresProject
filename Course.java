@@ -1,5 +1,7 @@
 package Projects.dataStructuresProject;
 
+import java.util.Locale;
+
 public class Course implements Comparable<Course>{
     private String courseName;
     private String courseID;
@@ -79,12 +81,12 @@ public class Course implements Comparable<Course>{
 
     @Override
     public int compareTo(Course c){
-        return this.courseID.compareTo(c.courseID);
+        return this.courseID.compareToIgnoreCase(c.courseID);
     }
 
     @Override
     public int hashCode(){
-        return this.courseID.hashCode();
+        return this.courseID.toUpperCase(Locale.ROOT).hashCode();
     }
 
     @Override
