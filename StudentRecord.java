@@ -14,14 +14,14 @@ public class StudentRecord extends Student{
     }
     
     public void addCourse(Course c)throws IllegalArgumentException{
-        if(this.courses.search(c))throw new IllegalArgumentException("Student is already enrolled in this course!");
+        if(this.courses.exists(c))throw new IllegalArgumentException("Student is already enrolled in this course!");
 
         EnrollmentStatus status = c.addStudent(this);
         if(status != EnrollmentStatus.REJECTED) this.courses.insert(c);
     }
 
     public boolean removeCourse(Course c){
-        if(c == null || !this.courses.search(c))return false;
+        if(c == null || !this.courses.exists(c))return false;
         if(c.removeStudent(this)){
             this.courses.delete(c);
             return true;

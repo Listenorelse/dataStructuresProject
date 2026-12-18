@@ -61,7 +61,7 @@ public class SortedLinkedList<T extends Comparable<? super T>>{
         return false;
     }
     
-    public boolean search(T data){
+    public boolean exists(T data){
         if(data == null) return false;
 
         //skip head node as it is guaranteed to be empty
