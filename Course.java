@@ -58,6 +58,10 @@ public class Course implements Comparable<Course>{
         return this.courseRoster;
     }
 
+    public Queue<Student> getWaitlist(){
+        return this.waitlist;
+    }
+
     //setters
     public void setCourseName(String name){
         this.courseName = name;
