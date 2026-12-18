@@ -15,7 +15,14 @@ public class CollegeRoster {
         
     static SortedLinkedList<StudentRecord> collegeRoster = new SortedLinkedList<StudentRecord>();
     static SortedLinkedList<StudentRecord> roster = collegeRoster;
-
+    static SortedLinkedList<StudentRecord> inactiveList = new SortedLinkedList<>();
+    static Course[] courseList = {
+        new Course("Data Structures", "CSCI212"),
+        new Course("Computer Architecture", "CSCI343"),
+        new Course("Linear Algebra", "MATH231"),
+        new Course("Calculus I", "MATH141"),
+        new Course("Discrete Mathematics", "CSCI220")
+    };
     public static void main(String[] args){
         //use scanner to take user input
         Scanner input = new Scanner(System.in);
@@ -86,6 +93,13 @@ public class CollegeRoster {
         System.out.print("Would you like to add another name? Enter y/n: ");
         again = addNameScanner.nextLine().trim();
         }while(again.equalsIgnoreCase("y"));
+    }
+
+    public static Course getCourse(String id){
+        for (Course c : courseList) {
+            if(c.getCourseID().equals(id)) return c;
+        }
+        return null;
     }
     
     public static void search(Scanner searchScanner){
