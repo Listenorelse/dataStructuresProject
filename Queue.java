@@ -69,7 +69,7 @@ public class Queue<T> {
         return count == data.length;
     }
     
-    public int size(){
+    public int getCount(){
         return count;
     }
 
