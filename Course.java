@@ -74,7 +74,7 @@ public class Course implements Comparable<Course>{
         if(this == obj) return true;
         if(!(obj instanceof Course)) return false;
         Course c = (Course) obj;
-        return this.courseID.equals(c.courseID);
+        return this.courseID.equalsIgnoreCase(c.courseID);
     }
 
     @Override
