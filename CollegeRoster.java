@@ -13,8 +13,8 @@ search for an employee, and display the current list. The user should also have 
 
 public class CollegeRoster {
         
-    static SortedLinkedList<Student> collegeRoster = new SortedLinkedList<Student>();
-    static SortedLinkedList<Student> roster = collegeRoster;
+    static SortedLinkedList<StudentRecord> collegeRoster = new SortedLinkedList<StudentRecord>();
+    static SortedLinkedList<StudentRecord> roster = collegeRoster;
 
     public static void main(String[] args){
         //use scanner to take user input
@@ -76,9 +76,12 @@ public class CollegeRoster {
         l = addNameScanner.nextLine();
 
         System.out.print("Enter student ID: ");
-        id = addNameScanner.nextLine();
+        id = addNameScanner.nextLine().trim();
 
-        roster.insert(new Student(f, l, id));
+        StudentRecord student = new StudentRecord(f, l, id);
+        //check for duplicate IDs
+        if(roster.exists(student)) System.out.println("Student with this ID already exists!");
+        else roster.insert(student);
 
         System.out.print("Would you like to add another name? Enter y/n: ");
         again = addNameScanner.nextLine().trim();
@@ -86,14 +89,19 @@ public class CollegeRoster {
     }
     
     public static void search(Scanner searchScanner){
-        Student temp;
+        StudentRecord temp;
 
         System.out.println("============================");
         System.out.print("Enter student ID: ");
-        temp = new Student("", "", searchScanner.nextLine());
+        temp = new StudentRecord("", "", searchScanner.nextLine().trim());
 
-        if(roster.exists(temp)) System.out.println("Student found!");
-        else System.out.println("Student not found!");
+        StudentRecord inRosterStudent = roster.get(temp);
+        if(inRosterStudent != null){
+            System.out.println("Found student:");
+            System.out.print(inRosterStudent.toString());
+        }else{
+            System.out.println("No student with this ID exists!");
+        }
     }
 
     public static void displayList(){
