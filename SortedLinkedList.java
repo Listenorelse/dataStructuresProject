@@ -77,6 +77,18 @@ public class SortedLinkedList<T extends Comparable<? super T>>{
         //default
         return false;
     }
+
+    public T get(T data){
+        if(data == null) return null;
+        node current = this.head.next;
+        while(current != null){
+            if(data.equals(current.data)){
+                return current.data;
+            }
+            current = current.next;
+        }
+        return null;
+    }
     
     public void forEach(Consumer<? super T> action){
         //intended to accept a Lambda and to operate on T's basis
