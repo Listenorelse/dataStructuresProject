@@ -62,20 +62,7 @@ public class SortedLinkedList<T extends Comparable<? super T>>{
     }
     
     public boolean exists(T data){
-        if(data == null) return false;
-
-        //skip head node as it is guaranteed to be empty
-        node current = this.head.next;
-
-        while(current != null){
-            //if data at current is same as searched data return true
-            if(data.equals(current.data)) return true;
-
-            //go next
-            current = current.next;
-        }
-        //default
-        return false;
+        return get(data) != null;
     }
 
     public T get(T data){
