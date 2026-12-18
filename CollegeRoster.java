@@ -64,7 +64,7 @@ public class CollegeRoster {
         //tbh, the addNameScanner name was intended for a new scanner inside this method
         //but i forgot if i closed that new scanner the scanner in main also closes
         //and quite frankly im too lazy to change the name
-        //this is stupidity, not any form of intelligence, artificial or natural
+
         String f, l, id, again;
 
         do{
