@@ -13,11 +13,12 @@ public class StudentRecord extends Student{
         this.courses = courses;
     }
     
-    public void addCourse(Course c)throws IllegalArgumentException{
-        if(this.courses.exists(c))throw new IllegalArgumentException("Student is already enrolled in this course!");
+    public EnrollmentStatus addCourse(Course c)throws IllegalArgumentException{
+        if(this.courses.exists(c))return EnrollmentStatus.ENROLLED;
 
         EnrollmentStatus status = c.addStudent(this);
         if(status != EnrollmentStatus.REJECTED) this.courses.insert(c);
+        return status;
     }
 
     public boolean removeCourse(Course c){
