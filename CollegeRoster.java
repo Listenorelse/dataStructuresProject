@@ -92,7 +92,7 @@ public class CollegeRoster {
         System.out.print("Enter student ID: ");
         temp = new Student("", "", searchScanner.nextLine());
 
-        if(roster.search(temp)) System.out.println("Student found!");
+        if(roster.exists(temp)) System.out.println("Student found!");
         else System.out.println("Student not found!");
     }
 
