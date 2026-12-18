@@ -49,7 +49,7 @@ public class CollegeRoster {
             switch(numberInput){
                 case 1 -> addName(input);
                 case 2 -> search(input);
-                case 3 -> displayList();
+                case 3 -> displayStudentList();
             }
         }while(numberInput != 4);
         
@@ -118,8 +118,14 @@ public class CollegeRoster {
         }
     }
 
-    public static void displayList(){
+    public static void displayStudentList(){
         System.out.println(roster.toString());
         System.out.println("============================");
+    }
+
+    public static void displayCourses(){
+        for (Course c : courseList) {
+            System.out.println(c.getCourseName() + " " + c.getCourseID() + ": " + c.getCourseRoster().getLength() + " students enrolled and " + c.getWaitlist().getCount() + " students waitlisted");
+        }
     }
 }
