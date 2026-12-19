@@ -220,7 +220,17 @@ public class CollegeRoster {
     }
 
     public static void displayStudentList(){
-        System.out.println(roster.toString());
+        System.out.println("Active students: " + roster.getLength());
+
+        if(roster.isEmpty())System.out.println("No active students!");
+        else roster.forEach(s -> System.out.println(s));
+        }
+
+    public static void displayInactiveList(){
+        System.out.println("Inactive students: " + inactiveList.getLength());
+
+        if(inactiveList.isEmpty()) System.out.println("No inactive students!");
+        else inactiveList.forEach(s -> System.out.println(s));
         System.out.println("============================");
     }
 
@@ -238,5 +248,7 @@ public class CollegeRoster {
         if(course == null) System.out.println("Course does not exist!");
         else System.out.println((course));
     }
+
+
 
 }
