@@ -14,3 +14,8 @@ target/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Outputs
+.txt
+
+.gitignore
