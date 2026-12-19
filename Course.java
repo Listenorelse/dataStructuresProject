@@ -5,13 +5,13 @@ import java.util.Locale;
 public class Course implements Comparable<Course>{
     private String courseName;
     private String courseID;
-    private SortedLinkedList<Student> courseRoster;
+    private BinarySearchTree<Student> courseRoster;
     private Queue<Student> waitlist;
 
     public Course(String name, String id){
-        this(name, id, new SortedLinkedList<Student>(), new Queue<Student>());
+        this(name, id, new BinarySearchTree<Student>(), new Queue<Student>());
     }
-    public Course(String name, String id, SortedLinkedList<Student> roster, Queue<Student> wl){
+    public Course(String name, String id, BinarySearchTree<Student> roster, Queue<Student> wl){
         this.courseName = name;
         this.courseID = id;
         this.courseRoster = roster;
@@ -54,7 +54,7 @@ public class Course implements Comparable<Course>{
         return this.courseID;
     }
 
-    public SortedLinkedList<Student> getCourseRoster(){
+    public BinarySearchTree<Student> getCourseRoster(){
         return this.courseRoster;
     }
 
@@ -71,7 +71,7 @@ public class Course implements Comparable<Course>{
         this.courseID = id;
     }
 
-    public void setCourseRoster(SortedLinkedList<Student> roster){
+    public void setCourseRoster(BinarySearchTree<Student> roster){
         this.courseRoster = roster;
     }
 

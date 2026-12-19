@@ -14,10 +14,19 @@ search for an employee, and display the current list. The user should also have 
 
 
 public class CollegeRoster {
-        
-    static SortedLinkedList<StudentRecord> collegeRoster = new SortedLinkedList<StudentRecord>();
-    static SortedLinkedList<StudentRecord> roster = collegeRoster;
-    static SortedLinkedList<StudentRecord> inactiveList = new SortedLinkedList<StudentRecord>();
+    private static class IDNode {
+        StudentRecord data;
+        IDNode next;
+
+        IDNode(StudentRecord data){
+            this.data = data;
+        }
+    }
+
+    private static IDNode[] IDList = new IDNode[100];  
+    static BinarySearchTree<StudentRecord> collegeRoster = new BinarySearchTree<StudentRecord>();
+    static BinarySearchTree<StudentRecord> roster = collegeRoster;
+    static BinarySearchTree<StudentRecord> inactiveList = new BinarySearchTree<StudentRecord>();
     static Course[] courseList = {
         new Course("Data Structures", "CSCI212"),
         new Course("Computer Architecture", "CSCI343"),
@@ -25,6 +34,64 @@ public class CollegeRoster {
         new Course("Calculus I", "MATH141"),
         new Course("Discrete Mathematics", "CSCI220")
     };
+
+    private static int hash(String id){
+        return Integer.parseInt(id) % IDList.length;
+    }
+
+    public static StudentRecord getStudentByID(String id){
+        if(!isValidID(id)) return null;
+        int index = hash(id);
+        IDNode current = IDList[index];
+        while(current != null){
+            if(current.data.getID().equals(id)) return current.data;
+            current = current.next;
+        }
+        //returns null if id not found
+        return null;
+    }
+
+    private static void insertID(StudentRecord student){
+        int index = hash(student.getID());
+        IDNode newNode = new IDNode(student);
+        //newnode is a new node
+        //set newnode.next to the original first node of the IDList index bucket
+        newNode.next = IDList[index];
+        //standard LL chain extension
+        IDList[index] = newNode;
+    }
+
+    private static boolean deleteID(String id){
+        if(!isValidID(id)) return false;
+        int index = hash(id);
+        IDNode bucket = IDList[index];
+
+        if(bucket == null) return false;
+        if(bucket.data.getID().equals(id)){
+            IDList[index] = bucket.next;
+            return true;
+        }
+
+        while(bucket.next != null && !bucket.next.data.getID().equals(id)){
+            bucket = bucket.next;
+        }
+        if(bucket.next != null){
+            bucket.next = bucket.next.next;
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean isValidID(String id){
+        //false if id contains something not 0 to 9
+        if(id == null || !id.matches("[0-9]+")) return false;
+        try{
+            Integer.parseInt(id);
+            return true;
+        }catch(NumberFormatException e){
+            return false;
+        }
+    }
     public static void main(String[] args){
     Scanner input = new Scanner(System.in);
     int numberInput;
@@ -46,7 +113,7 @@ public class CollegeRoster {
 
         switch(numberInput){
             case 1 -> addStudent(input);
-            case 2 -> search(input);
+            case 2 -> searchStudentByID(input);
             case 3 -> displayStudentList();
             case 4 -> displayCourses();
             case 5 -> addCourse(input);
@@ -84,14 +151,10 @@ public class CollegeRoster {
         String id, again = "", courseID;
         System.out.print("Enter student ID to add course to: ");
         id = addCourseScanner.nextLine().trim();
-        StudentRecord student = roster.get(new StudentRecord("", "", id));
+        StudentRecord student = getStudentByID(id);
         if(student == null){
-            //attempt to fetch student from inactiveList
-            student = inactiveList.get(new StudentRecord("", "", id));
-            if(student == null) {
-                System.out.println("No student with this id exists!");
-                return;
-            }
+            System.out.println("No student with this ID exists!");
+            return;
         }
         do{
             displayCourses();
@@ -126,7 +189,7 @@ public class CollegeRoster {
         String id, again = "", courseID;
         System.out.print("Enter student ID to drop from a course: ");
         id = dropCourseScanner.nextLine().trim();
-        StudentRecord student = roster.get(new StudentRecord("", "", id));
+        StudentRecord student = getStudentByID(id);
         if(student == null || student.countCourses() == 0){
             System.out.println("No student with this id exists, or the student with this ID has no enrolled/waitlisted course!");
         }else{
@@ -169,11 +232,17 @@ public class CollegeRoster {
 
         System.out.print("Enter student ID: ");
         id = addStudentScanner.nextLine().trim();
+        
 
         StudentRecord student = new StudentRecord(f, l, id);
+        //check for valid ID
+        if(!isValidID(id)) System.out.println("Invalid student ID!");
         //check for duplicate IDs
-        if(roster.exists(student) || inactiveList.exists(student)) System.out.println("Student with this ID already exists!");
-        else roster.insert(student);
+        else if((getStudentByID(id) != null)) System.out.println("Student with this ID already exists!");
+        else{
+            roster.insert(student);
+            insertID(student);
+        }
 
         System.out.print("Would you like to add another name? Enter y/n: ");
         again = addStudentScanner.nextLine().trim();
@@ -184,19 +253,14 @@ public class CollegeRoster {
         System.out.println("Enter student's ID to delete corresponding student, SKIP if entered this option by mistake: ");
         String studentID = deleteStudentScanner.nextLine().trim();
         if(studentID.equalsIgnoreCase("SKIP")) return;
-        StudentRecord temp = new StudentRecord("", "", studentID);
-        StudentRecord student = roster.get(temp);
+        StudentRecord student = getStudentByID(studentID);
 
         if(student == null){
-            student = inactiveList.get(temp);
-        }
-
-        if(student == null){
-            System.out.println("Student does not exist!");
+            System.out.println("No student with this ID exists!");
             return;
         }
 
-        SortedLinkedList<Course> courses = student.getCourses();
+        BinarySearchTree<Course> courses = student.getCourses();
         StudentRecord target = student;
         courses.forEach(c -> c.removeStudent(target));
 
@@ -205,6 +269,8 @@ public class CollegeRoster {
             //student needs to exist in SOME roster/inactive
             inactiveList.delete(student);
         }
+        //make sure the student is GONE gone
+        deleteID(studentID);
         System.out.println("Removed this student from roster and inactiveList, this student have been withdrawn from all of their classes!");
     }
 
@@ -215,21 +281,35 @@ public class CollegeRoster {
         return null;
     }
     
-    public static void search(Scanner searchScanner){
-        StudentRecord temp;
-
+    public static void searchStudentByID(Scanner idSearchScanner){
         System.out.println("============================");
         System.out.print("Enter student ID: ");
-        temp = new StudentRecord("", "", searchScanner.nextLine().trim());
 
-        StudentRecord inRosterStudent = roster.get(temp);
-        if(inRosterStudent == null) inRosterStudent = inactiveList.get(temp);
+        StudentRecord inRosterStudent = getStudentByID(idSearchScanner.nextLine().trim());
         if(inRosterStudent != null){
             System.out.println("Found student:");
             System.out.println(inRosterStudent.toString());
         }else{
             System.out.println("No student with this ID exists!");
         }
+    }
+
+    public static void searchStudentByName(Scanner nameSearchScanner){
+        System.out.println("============================");
+        System.out.print("Enter student last name: ");
+        String ln = nameSearchScanner.nextLine().trim();
+        System.out.print("Enter student first name: ");
+        String fn = nameSearchScanner.nextLine().trim();
+        StudentRecord temp = new StudentRecord(fn, ln, "");
+        StudentRecord student = roster.get(temp);
+        if(student != null){
+            student = inactiveList.get(temp);
+        }
+        if(student != null){
+            System.out.println("Found Student: ");
+            System.out.println(student);
+        }
+        else System.out.println("Student with this name does not exist!");
     }
 
     public static void displayStudentList(){

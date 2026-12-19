@@ -2,13 +2,13 @@ package Projects.dataStructuresProject;
 
 public class StudentRecord extends Student{
     
-    private SortedLinkedList<Course> courses;
+    private BinarySearchTree<Course> courses;
 
     //let a student with no courses be registered
     public StudentRecord(String fName, String lName, String id){
-        this(fName, lName, id, new SortedLinkedList<Course>());
+        this(fName, lName, id, new BinarySearchTree<Course>());
     }
-    public StudentRecord(String fName, String lName, String id, SortedLinkedList<Course> courses){
+    public StudentRecord(String fName, String lName, String id, BinarySearchTree<Course> courses){
         super(fName, lName, id);
         this.courses = courses;
     }
@@ -34,11 +34,11 @@ public class StudentRecord extends Student{
         return this.courses.getLength();
     }
 
-    public SortedLinkedList<Course> getCourses() {
+    public BinarySearchTree<Course> getCourses() {
         return courses;
     }
 
-    public void setCourses(SortedLinkedList<Course> courses){
+    public void setCourses(BinarySearchTree<Course> courses){
         this.courses = courses;
     }
 
