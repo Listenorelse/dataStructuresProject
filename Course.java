@@ -97,7 +97,7 @@ public class Course implements Comparable<Course>{
     public String toString(){
         StringBuilder str = new StringBuilder();
         str.append(this.courseName).append("(" + this.courseID + ")\n");
-        str.append("---------------------------------------\n");
+        str.append("=======================================\n");
         str.append("Enrolled students: " + this.courseRoster.getLength() + "/10\n");
         str.append(this.courseRoster.toString()).append("\n");
         str.append("Waitlisted Students: " + this.waitlist.getCount() + "/10\n");
