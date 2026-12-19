@@ -1,6 +1,8 @@
 package Projects.dataStructuresProject;
 
 import java.util.Scanner;
+import java.io.PrintWriter;
+import java.io.IOException;
 
 /*
 Write a program that will prompt the user to enter names and IDs of students
@@ -233,6 +235,46 @@ public class CollegeRoster {
         else inactiveList.forEach(s -> System.out.println(s));
         System.out.println("============================");
     }
+
+    public static void saveRoster(){
+    try(PrintWriter writer = new PrintWriter("roster.txt")){
+
+        writer.println("[ACTIVE]");
+        roster.forEach(s -> writer.println(
+            s.getID() + "|" + s.getFirstName() + "|" + s.getLastName()
+        ));
+
+        writer.println();
+        writer.println("[INACTIVE]");
+        inactiveList.forEach(s -> writer.println(
+            s.getID() + "|" + s.getFirstName() + "|" + s.getLastName()
+        ));
+
+        writer.println();
+        writer.println("[ENROLLMENTS]");
+        for(Course c : courseList){
+            c.getCourseRoster().forEach(s -> writer.println(
+                c.getCourseID() + "|" + s.getID()
+            ));
+        }
+
+        writer.println();
+        writer.println("[WAITLISTS]");
+        for(Course c : courseList){
+            c.getWaitlist().forEach(s -> writer.println(
+                c.getCourseID() + "|" + s.getID()
+            ));
+        }
+
+        if(writer.checkError())
+            throw new IOException("Error writing roster!");
+
+        System.out.println("Roster saved successfully!");
+
+    }catch(IOException e){
+        System.out.println("Failed to save roster: " + e.getMessage());
+    }
+}
 
     public static void displayCourses(){
         System.out.println("Available courses:");
