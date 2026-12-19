@@ -101,6 +101,36 @@ public class CollegeRoster {
         }
     }
 
+    public static void dropCourse(Scanner dropCourseScanner){
+        String id, again = "", courseID;
+        System.out.print("Enter student ID to drop from a course: ");
+        id = dropCourseScanner.nextLine().trim();
+        StudentRecord student = roster.get(new StudentRecord("", "", id));
+        if(student == null || student.countCourses() == 0){
+            System.out.println("No student with this id exists, or the student with this ID has no enrolled/waitlisted course!");
+        }else{
+            do{
+                System.out.println(student);
+                System.out.println("Enter course ID to drop: ");
+                courseID = dropCourseScanner.nextLine().trim();
+                Course target = getCourse(courseID);
+                if(target == null) System.out.println("Course does not exist!");
+                else if(student.removeCourse(target)){
+                    System.out.println("Dropped student from course!");
+                    if(student.countCourses() == 0){
+                        roster.delete(student);
+                        inactiveList.insert(student);
+                        System.out.println("Student moved to inactive list!");
+                        break;
+                    }
+                }
+                else System.out.println("Failed to drop student from course, student was never enrolled in this course!");
+                System.out.println("Drop another course for this student? y/n: ");
+                again = dropCourseScanner.nextLine().trim();
+            }while(again.equalsIgnoreCase("y"));
+        }
+    }
+
     public static void addName(Scanner addNameScanner){
         //tbh, the addNameScanner name was intended for a new scanner inside this method
         //but i forgot if i closed that new scanner the scanner in main also closes
