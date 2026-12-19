@@ -101,13 +101,21 @@ public class BinarySearchTree<T extends Comparable<? super T>> {
     private void forEach(node current, Consumer<? super T> action){
         //intended to accept a Lambda and to operate on T's basis
         //PECS: producer extends, consumer super (again)
+        if(current == null) return;
+
         forEach(current.left, action);
         action.accept(current.data);
         forEach(current.right, action);
     }
 
-    private boolean hasChild(node n){
-        return n.left != null || n.right != null;
+    public void forEach(Consumer <? super T> action){
+        forEach(this.root, action);
     }
 
+    @Override
+    public String toString(){
+        StringBuilder str = new StringBuilder();
+        this.forEach(data -> str.append(data.toString()).append("\n"));
+        return str.toString();
+    }
 }
