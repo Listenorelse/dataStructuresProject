@@ -67,6 +67,6 @@ public class Student implements Comparable<Student> {
 
     @Override
     public String toString(){
-        return this.fName + " " + this.lName + " " + this.id + "\n";
+        return this.fName + " " + this.lName + " " + this.id;
     }
 }
