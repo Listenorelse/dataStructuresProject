@@ -26,47 +26,58 @@ public class CollegeRoster {
         new Course("Discrete Mathematics", "CSCI220")
     };
     public static void main(String[] args){
-        //use scanner to take user input
-        Scanner input = new Scanner(System.in);
+    Scanner input = new Scanner(System.in);
+    int numberInput;
 
-        int numberInput;
+    do{
+        numberInput = 0;
+        displayMenu();
 
-        do{
-            numberInput = 0;
-            displayMenu();
+        try{
+            numberInput = Integer.parseInt(input.nextLine().trim());
 
-            //attempt to take input
-            try{
-                numberInput = Integer.parseInt(input.nextLine().trim());
-                if(numberInput > 4 || numberInput < 1){
-                    numberInput = 0;
-                    throw new IllegalArgumentException();
-                }
-            }catch(NumberFormatException e){
-                System.out.println("Bad input! Enter a number (1-4)!");
-            }catch(IllegalArgumentException e){
-                System.out.println("Bad input! Enter a number (1-4)!");
+            if(numberInput < 1 || numberInput > 11){
+                numberInput = 0;
+                throw new IllegalArgumentException();
             }
+        }catch(IllegalArgumentException e){
+            System.out.println("Bad input! Enter a number (1-11)!");
+        }
 
-            switch(numberInput){
-                case 1 -> addStudent(input);
-                case 2 -> search(input);
-                case 3 -> displayStudentList();
-            }
-        }while(numberInput != 11);
-        
-        input.close();
+        switch(numberInput){
+            case 1 -> addStudent(input);
+            case 2 -> search(input);
+            case 3 -> displayStudentList();
+            case 4 -> displayCourses();
+            case 5 -> addCourse(input);
+            case 6 -> dropCourse(input);
+            case 7 -> deleteStudent(input);
+            case 8 -> displayCourseRoster(input);
+            case 9 -> displayInactiveList();
+            case 10 -> saveRoster();
+            case 11 -> System.out.println("Exiting College Roster...");
+        }
 
-    }
+    }while(numberInput != 11);
+
+    input.close();
+}
 
     public static void displayMenu(){
-        System.out.println("====== College Roster ======");
-        System.out.println("1. Add a student");
-        System.out.println("2. Search for a student");
-        System.out.println("3. Display all added students");
-        System.out.println("4. Quit");
-        System.out.println("");
-        System.out.print("Enter option number (1-4): ");
+        System.out.println("\n========== College Roster ==========");
+        System.out.println("1.  Register a student");
+        System.out.println("2.  Search for a student");
+        System.out.println("3.  Display active students");
+        System.out.println("4.  Display available courses");
+        System.out.println("5.  Add student to a course");
+        System.out.println("6.  Drop student from a course");
+        System.out.println("7.  Delete a student");
+        System.out.println("8.  Display course roster and waitlist");
+        System.out.println("9.  Display inactive students");
+        System.out.println("10. Save current roster");
+        System.out.println("11. Quit");
+        System.out.println("====================================");
+        System.out.print("Enter option number (1-11): ");
     }
 
     public static void addCourse(Scanner addCourseScanner){
