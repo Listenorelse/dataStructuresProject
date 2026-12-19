@@ -73,32 +73,40 @@ public class CollegeRoster {
         id = addCourseScanner.nextLine().trim();
         StudentRecord student = roster.get(new StudentRecord("", "", id));
         if(student == null){
-            System.out.println("No student with this id exists!");
-        }else{
-            do{
-                displayCourses();
-                System.out.print("Enter course ID: ");
-                courseID = addCourseScanner.nextLine().trim();
-                Course target = getCourse(courseID);
-
-                if(target == null)System.out.println("No course with this ID exists!");
-                else{
-                    try{
-                        EnrollmentStatus status = student.addCourse(target);
-                        switch(status){
-                            case ENROLLED -> System.out.println("Successfully enrolled student in class!");
-                            case WAITLISTED -> System.out.println("Successfully waitlisted student in course!");
-                            case REJECTED -> System.out.println("Failed to enroll student: course roster and waitlist are full!");
-                        }
-                    }catch(IllegalArgumentException e){
-                        System.out.println(e.getMessage());
-                    }
-                }
-
-                System.out.print("Add another course for this student? y/n: ");
-                again = addCourseScanner.nextLine();
-            }while(again.trim().equalsIgnoreCase("y"));
+            //attempt to fetch student from inactiveList
+            student = inactiveList.get(new StudentRecord("", "", id));
+            if(student == null) {
+                System.out.println("No student with this id exists!");
+                return;
+            }
         }
+        do{
+            displayCourses();
+            System.out.print("Enter course ID: ");
+            courseID = addCourseScanner.nextLine().trim();
+            Course target = getCourse(courseID);
+
+            if(target == null)System.out.println("No course with this ID exists!");
+            else{
+                try{
+                    EnrollmentStatus status = student.addCourse(target);
+                    switch(status){
+                        case ENROLLED -> System.out.println("Successfully enrolled student in class!");
+                        case WAITLISTED -> System.out.println("Successfully waitlisted student in course!");
+                        case REJECTED -> System.out.println("Failed to enroll student: course roster and waitlist are full!");
+                    }
+                    if(status != EnrollmentStatus.REJECTED && inactiveList.delete(student)){
+                        roster.insert(student);
+                        System.out.println("Student is no longer inactive!");
+                    }
+                }catch(IllegalArgumentException e){
+                    System.out.println(e.getMessage());
+                }
+            }
+
+            System.out.print("Add another course for this student? y/n: ");
+            again = addCourseScanner.nextLine();
+        }while(again.trim().equalsIgnoreCase("y"));
     }
 
     public static void dropCourse(Scanner dropCourseScanner){
