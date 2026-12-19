@@ -159,7 +159,7 @@ public class CollegeRoster {
 
         StudentRecord student = new StudentRecord(f, l, id);
         //check for duplicate IDs
-        if(roster.exists(student)) System.out.println("Student with this ID already exists!");
+        if(roster.exists(student) || inactiveList.exists(student)) System.out.println("Student with this ID already exists!");
         else roster.insert(student);
 
         System.out.print("Would you like to add another name? Enter y/n: ");
@@ -194,9 +194,10 @@ public class CollegeRoster {
         }
         System.out.println("Removed this student from roster and inactiveList, this student have been withdrawn from all of their classes!");
     }
+
     public static Course getCourse(String id){
         for (Course c : courseList) {
-            if(c.getCourseID().equals(id)) return c;
+            if(c.getCourseID().equalsIgnoreCase(id)) return c;
         }
         return null;
     }
@@ -209,9 +210,10 @@ public class CollegeRoster {
         temp = new StudentRecord("", "", searchScanner.nextLine().trim());
 
         StudentRecord inRosterStudent = roster.get(temp);
+        if(inRosterStudent == null) inRosterStudent = inactiveList.get(temp);
         if(inRosterStudent != null){
             System.out.println("Found student:");
-            System.out.print(inRosterStudent.toString());
+            System.out.println(inRosterStudent.toString());
         }else{
             System.out.println("No student with this ID exists!");
         }
@@ -228,4 +230,13 @@ public class CollegeRoster {
             System.out.println(c.getCourseName() + " " + c.getCourseID() + ": " + c.getCourseRoster().getLength() + " students enrolled and " + c.getWaitlist().getCount() + " students waitlisted");
         }
     }
+
+    public static void displayCourseRoster(Scanner displayCourseScanner){
+        System.out.println("Enter a courseID to display that course's info: ");
+        String courseID = displayCourseScanner.nextLine().trim();
+        Course course = getCourse(courseID);
+        if(course == null) System.out.println("Course does not exist!");
+        else System.out.println((course));
+    }
+
 }

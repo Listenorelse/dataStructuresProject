@@ -14,7 +14,7 @@ public class StudentRecord extends Student{
     }
     
     public EnrollmentStatus addCourse(Course c)throws IllegalArgumentException{
-        if(this.courses.exists(c))return EnrollmentStatus.ENROLLED;
+        if(this.courses.exists(c))throw new IllegalArgumentException("Student already enrolled/waitlisted in this course!");
 
         EnrollmentStatus status = c.addStudent(this);
         if(status != EnrollmentStatus.REJECTED) this.courses.insert(c);
