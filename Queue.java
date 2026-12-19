@@ -1,5 +1,7 @@
 package Projects.dataStructuresProject;
 
+import java.util.function.Consumer;
+
 public class Queue<T> {
     private T[] data;
     private int front;
@@ -71,6 +73,12 @@ public class Queue<T> {
     
     public int getCount(){
         return count;
+    }
+
+    public void forEach(Consumer<? super T> action){
+        for(int i = 0; i < count; i++){
+            action.accept(data[(front + i) % data.length]);
+        }
     }
 
     @Override
