@@ -47,7 +47,7 @@ public class CollegeRoster {
             }
 
             switch(numberInput){
-                case 1 -> addName(input);
+                case 1 -> addStudent(input);
                 case 2 -> search(input);
                 case 3 -> displayStudentList();
             }
@@ -139,7 +139,7 @@ public class CollegeRoster {
         }
     }
 
-    public static void addName(Scanner addNameScanner){
+    public static void addStudent(Scanner addStudentScanner){
         //tbh, the addNameScanner name was intended for a new scanner inside this method
         //but i forgot if i closed that new scanner the scanner in main also closes
         //and quite frankly im too lazy to change the name
@@ -149,13 +149,13 @@ public class CollegeRoster {
         do{
         System.out.println("============================");
         System.out.print("Enter first name: ");
-        f = addNameScanner.nextLine();
+        f = addStudentScanner.nextLine();
 
         System.out.print("Enter last name: ");
-        l = addNameScanner.nextLine();
+        l = addStudentScanner.nextLine();
 
         System.out.print("Enter student ID: ");
-        id = addNameScanner.nextLine().trim();
+        id = addStudentScanner.nextLine().trim();
 
         StudentRecord student = new StudentRecord(f, l, id);
         //check for duplicate IDs
@@ -163,10 +163,37 @@ public class CollegeRoster {
         else roster.insert(student);
 
         System.out.print("Would you like to add another name? Enter y/n: ");
-        again = addNameScanner.nextLine().trim();
+        again = addStudentScanner.nextLine().trim();
         }while(again.equalsIgnoreCase("y"));
     }
 
+    public static void deleteStudent(Scanner deleteStudentScanner){
+        System.out.println("Enter student's ID to delete corresponding student, SKIP if entered this option by mistake: ");
+        String studentID = deleteStudentScanner.nextLine().trim();
+        if(studentID.equalsIgnoreCase("SKIP")) return;
+        StudentRecord temp = new StudentRecord("", "", studentID);
+        StudentRecord student = roster.get(temp);
+
+        if(student == null){
+            student = inactiveList.get(temp);
+        }
+
+        if(student == null){
+            System.out.println("Student does not exist!");
+            return;
+        }
+
+        SortedLinkedList<Course> courses = student.getCourses();
+        StudentRecord target = student;
+        courses.forEach(c -> c.removeStudent(target));
+
+        if(!roster.delete(student)){
+            //here, if roster delete didnt work, delete from inactivelist because for this to even happen
+            //student needs to exist in SOME roster/inactive
+            inactiveList.delete(student);
+        }
+        System.out.println("Removed this student from roster and inactiveList, this student have been withdrawn from all of their classes!");
+    }
     public static Course getCourse(String id){
         for (Course c : courseList) {
             if(c.getCourseID().equals(id)) return c;
