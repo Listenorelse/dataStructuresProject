@@ -15,7 +15,7 @@ public class CollegeRoster {
         
     static SortedLinkedList<StudentRecord> collegeRoster = new SortedLinkedList<StudentRecord>();
     static SortedLinkedList<StudentRecord> roster = collegeRoster;
-    static SortedLinkedList<StudentRecord> inactiveList = new SortedLinkedList<>();
+    static SortedLinkedList<StudentRecord> inactiveList = new SortedLinkedList<StudentRecord>();
     static Course[] courseList = {
         new Course("Data Structures", "CSCI212"),
         new Course("Computer Architecture", "CSCI343"),
@@ -51,7 +51,7 @@ public class CollegeRoster {
                 case 2 -> search(input);
                 case 3 -> displayStudentList();
             }
-        }while(numberInput != 4);
+        }while(numberInput != 11);
         
         input.close();
 
@@ -65,6 +65,40 @@ public class CollegeRoster {
         System.out.println("4. Quit");
         System.out.println("");
         System.out.print("Enter option number (1-4): ");
+    }
+
+    public static void addCourse(Scanner addCourseScanner){
+        String id, again = "", courseID;
+        System.out.print("Enter student ID to add course to: ");
+        id = addCourseScanner.nextLine().trim();
+        StudentRecord student = roster.get(new StudentRecord("", "", id));
+        if(student == null){
+            System.out.println("No student with this id exists!");
+        }else{
+            do{
+                displayCourses();
+                System.out.print("Enter course ID: ");
+                courseID = addCourseScanner.nextLine().trim();
+                Course target = getCourse(courseID);
+
+                if(target == null)System.out.println("No course with this ID exists!");
+                else{
+                    try{
+                        EnrollmentStatus status = student.addCourse(target);
+                        switch(status){
+                            case ENROLLED -> System.out.println("Successfully enrolled student in class!");
+                            case WAITLISTED -> System.out.println("Successfully waitlisted student in course!");
+                            case REJECTED -> System.out.println("Failed to enroll student: course roster and waitlist are full!");
+                        }
+                    }catch(IllegalArgumentException e){
+                        System.out.println(e.getMessage());
+                    }
+                }
+
+                System.out.print("Add another course for this student? y/n: ");
+                again = addCourseScanner.nextLine();
+            }while(again.trim().equalsIgnoreCase("y"));
+        }
     }
 
     public static void addName(Scanner addNameScanner){
@@ -124,6 +158,7 @@ public class CollegeRoster {
     }
 
     public static void displayCourses(){
+        System.out.println("Available courses:");
         for (Course c : courseList) {
             System.out.println(c.getCourseName() + " " + c.getCourseID() + ": " + c.getCourseRoster().getLength() + " students enrolled and " + c.getWaitlist().getCount() + " students waitlisted");
         }
